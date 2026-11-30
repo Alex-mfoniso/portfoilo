@@ -441,193 +441,382 @@
           <p>
             Rigorous architectural breakdowns of core engineering systems: failure modes, concurrency, idempotency, data integrity, and cryptographic security.
           </p>
+
+          <!-- Interactive Tab Switcher -->
+          <div class="deep-dive-tabs" role="tablist" aria-label="Engineering Deep Dives">
+            <button
+              class="deep-dive-tab active"
+              id="tab-ricarut"
+              role="tab"
+              aria-selected="true"
+              aria-controls="deep-dive-ricarut"
+              data-target="deep-dive-ricarut"
+            >
+              <span class="tab-indicator">●</span>
+              <span class="tab-label">Case Study 01: Ricarut Ledger Engine</span>
+            </button>
+            <button
+              class="deep-dive-tab"
+              id="tab-tools"
+              role="tab"
+              aria-selected="false"
+              aria-controls="deep-dive-tools"
+              data-target="deep-dive-tools"
+            >
+              <span class="tab-indicator">●</span>
+              <span class="tab-label">Case Study 02: Developer Tooling &amp; CLI</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Case Study 1: Ricarut -->
-        <article class="case-study-card">
-          <div class="case-card-header">
-            <div>
-              <h2>Case Study 01: <span>Ricarut</span></h2>
-              <p style="color: #94a3b8; font-size: 1.4rem; margin-top: 4px;">
-                Financial Infrastructure, Double-Entry Ledger Engine &amp; Idempotent API Platform
-              </p>
-            </div>
-            <span class="case-badge">Flagship System</span>
-          </div>
-
-          <p class="case-lead">
-            Ricarut is a developer-first financial infrastructure platform designed to solve double-spend hazards, concurrency balance drift, and webhook delivery correctness across distributed financial operations.
-          </p>
-
-          <div class="case-grid">
-            <div class="case-block">
-              <h3>1. The Problem Being Solved</h3>
-              <p>
-                In distributed financial APIs, network timeouts and client retries create severe vulnerabilities: duplicate debiting of balances, floating-point precision drift, and race conditions when parallel requests hit the same account before balance checks finish.
-              </p>
-            </div>
-
-            <div class="case-block">
-              <h3>2. Concurrency &amp; Row-Level Locking</h3>
-              <p>
-                To eliminate race conditions, balance mutations execute within explicit PostgreSQL database transactions using row-level locking (<code>SELECT ... FOR UPDATE</code>). Concurrent transfer attempts serialize at the database lock level, preventing balance corruption.
-              </p>
-            </div>
-
-            <div class="case-block">
-              <h3>3. Atomic Double-Entry Ledger</h3>
-              <p>
-                Balances are not stored as mutable single columns. Instead, money movement is governed by immutable double-entry journal entries. Every transfer writes balanced debit and credit lines, enforcing the zero-sum invariant <code>sum(credits) + sum(debits) = 0</code>.
-              </p>
-            </div>
-
-            <div class="case-block">
-              <h3>4. Idempotency Key Lifecycle</h3>
-              <p>
-                Mutating endpoints require an <code>Idempotency-Key</code> header. Upon receipt, a SHA-256 hash of the request payload is verified against cache. Replayed requests return identical cached HTTP 201 responses with zero additional database mutation.
-              </p>
-            </div>
-
-            <div class="case-block">
-              <h3>5. HMAC-SHA256 Webhook Security</h3>
-              <p>
-                Outbound webhooks are cryptographically signed using <code>HMAC-SHA256</code> computed over a timestamp header and canonical JSON payload. Integrators verify signatures and reject events outside a 300-second window, neutralizing replay attacks.
-              </p>
-            </div>
-
-            <div class="case-block">
-              <h3>6. Testing Strategy &amp; Sandbox</h3>
-              <p>
-                Engineered with automated Playwright end-to-end journey suites verifying multi-step transfers and sandbox mock clocks. Unit test matrices assert zero-sum balance invariants under simulated concurrent requests.
-              </p>
-            </div>
-          </div>
-
-          <!-- Transaction Lifecycle Flow -->
-          <div class="case-diagram-box">
-            <div class="case-diagram-title">Transaction &amp; Webhook Execution Flow</div>
-            <div class="case-diagram-flow">
-              <div class="case-flow-step">
-                <span class="case-step-idx">STEP 01</span>
-                <span class="case-step-name">Client Request</span>
-                <span class="case-step-sub">POST /transfers with Idempotency-Key</span>
+        <!-- ================= TAB 1: RICARUT ================= -->
+        <div
+          class="deep-dive-content active"
+          id="deep-dive-ricarut"
+          role="tabpanel"
+          aria-labelledby="tab-ricarut"
+        >
+          <div class="deep-dive-layout">
+            <!-- Left: Architectural Breakdown -->
+            <div class="deep-dive-info">
+              <div class="deep-dive-badge-row">
+                <span class="deep-badge">Financial Infrastructure</span>
+                <span class="deep-badge">ACID Transactions</span>
+                <span class="deep-badge">Row-Level Locks</span>
+                <span class="deep-badge">HMAC-SHA256</span>
               </div>
-              <div class="case-flow-arrow">→</div>
-              <div class="case-flow-step">
-                <span class="case-step-idx">STEP 02</span>
-                <span class="case-step-name">Idempotency Guard</span>
-                <span class="case-step-sub">SHA-256 hash verification &amp; cache lookup</span>
+
+              <h2 class="deep-dive-title">
+                Ricarut: <span>Atomic Multi-Currency Ledger</span> &amp; Webhook Engine
+              </h2>
+              <p class="deep-dive-lead">
+                A developer-first financial API engineered to eliminate double-spend hazards, prevent race conditions under high concurrent volume, and guarantee transactional integrity across distributed ledgers.
+              </p>
+
+              <div class="deep-dive-cards">
+                <div class="deep-card">
+                  <div class="deep-card-title">
+                    <span class="deep-card-icon">01</span>
+                    <h3>The Double-Spend Problem</h3>
+                  </div>
+                  <p>
+                    Distributed payments risk duplicate debiting during network retries or simultaneous requests. Without strict locking, parallel balance lookups read stale funds before pending deductions commit, inducing negative balances.
+                  </p>
+                </div>
+
+                <div class="deep-card">
+                  <div class="deep-card-title">
+                    <span class="deep-card-icon">02</span>
+                    <h3>PostgreSQL Row-Level Locking (SELECT ... FOR UPDATE)</h3>
+                  </div>
+                  <p>
+                    Transfers acquire row-level locks on sender and recipient wallets inside an explicit <code>BEGIN...COMMIT</code> block. Conflicting concurrent transfers block at the database engine until the active transaction finalizes, guaranteeing serial execution without race conditions.
+                  </p>
+                </div>
+
+                <div class="deep-card">
+                  <div class="deep-card-title">
+                    <span class="deep-card-icon">03</span>
+                    <h3>Immutable Double-Entry Ledger (Zero-Sum Invariant)</h3>
+                  </div>
+                  <p>
+                    Account balances are never mutated via single-column increments. Every financial movement writes balanced debit and credit entries into an append-only journal, mathematically enforcing <code>&Sigma; credits + &Sigma; debits = 0</code>.
+                  </p>
+                </div>
+
+                <div class="deep-card">
+                  <div class="deep-card-title">
+                    <span class="deep-card-icon">04</span>
+                    <h3>Deterministic Idempotency Key Pipeline</h3>
+                  </div>
+                  <p>
+                    Mutating endpoints require an <code>Idempotency-Key</code> header. Upon ingress, a SHA-256 hash of the payload and key is cached. Repeated network retries bypass execution and immediately return the cached canonical HTTP response.
+                  </p>
+                </div>
+
+                <div class="deep-card">
+                  <div class="deep-card-title">
+                    <span class="deep-card-icon">05</span>
+                    <h3>HMAC-SHA256 Cryptographic Webhooks</h3>
+                  </div>
+                  <p>
+                    Outbound events are signed with a per-merchant secret key via <code>HMAC-SHA256</code> over a timestamped payload. Integrators verify authenticity and reject signatures older than 300 seconds, neutralizing replay attacks.
+                  </p>
+                </div>
               </div>
-              <div class="case-flow-arrow">→</div>
-              <div class="case-flow-step">
-                <span class="case-step-idx">STEP 03</span>
-                <span class="case-step-name">ACID Ledger Lock</span>
-                <span class="case-step-sub">Row lock + double-entry balancing entries</span>
+
+              <div class="case-actions">
+                <a
+                  href="https://ricarut.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link--primary"
+                  >Live Platform ↗</a
+                >
+                <a
+                  href="https://ricarut.vercel.app/docs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link--secondary"
+                  >View Docs ↗</a
+                >
+                <a
+                  href="https://github.com/Alex-mfoniso/FlexBank"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link--secondary"
+                  >View GitHub ↗</a
+                >
               </div>
-              <div class="case-flow-arrow">→</div>
-              <div class="case-flow-step">
-                <span class="case-step-idx">STEP 04</span>
-                <span class="case-step-name">HMAC Webhook</span>
-                <span class="case-step-sub">Signed event dispatch with timestamp header</span>
+            </div>
+
+            <!-- Right: Code Window + Lifecycle Flow + Live Preview -->
+            <div class="deep-dive-visual">
+              <!-- macOS Code Box -->
+              <div class="mac-window">
+                <div class="mac-bar">
+                  <span class="mac-dot mac-dot--red"></span>
+                  <span class="mac-dot mac-dot--yellow"></span>
+                  <span class="mac-dot mac-dot--green"></span>
+                  <span class="mac-title">ledger.service.ts — Concurrency &amp; Row Lock</span>
+                </div>
+                <div class="mac-code-wrap">
+                  <div class="code-line-numbers">
+                    01<br>02<br>03<br>04<br>05<br>06<br>07<br>08<br>09<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21
+                  </div>
+                  <pre class="mac-code-pre"><code><span class="c-cm">// Atomic row-level lock within ACID transaction</span>
+<span class="c-kw">export async function</span> <span class="c-func">executeTransfer</span>(tx: <span class="c-type">Transaction</span>, dto: <span class="c-type">TransferDTO</span>) {
+  <span class="c-cm">// 1. Lock sender account row against concurrent writes</span>
+  <span class="c-kw">const</span> sender = <span class="c-kw">await</span> tx.<span class="c-func">query</span>(
+    <span class="c-str">`SELECT id, balance FROM wallets WHERE id = $1 FOR UPDATE`</span>,
+    [dto.sourceWalletId]
+  );
+
+  <span class="c-kw">if</span> (sender.balance &lt; dto.amount) {
+    <span class="c-kw">throw new</span> <span class="c-type">InsufficientFundsError</span>(dto.sourceWalletId);
+  }
+
+  <span class="c-cm">// 2. Enforce zero-sum journal entries (Debit &amp; Credit)</span>
+  <span class="c-kw">await</span> tx.<span class="c-func">insert</span>(ledgerEntries, [
+    { walletId: dto.sourceWalletId, amount: -dto.amount, type: <span class="c-str">'DEBIT'</span> },
+    { walletId: dto.destWalletId, amount: dto.amount, type: <span class="c-str">'CREDIT'</span> }
+  ]);
+
+  <span class="c-cm">// 3. Dispatch cryptographically signed HMAC-SHA256 event</span>
+  <span class="c-kw">await</span> <span class="c-func">dispatchSignedWebhook</span>(dto.merchantId, <span class="c-str">'transfer.success'</span>, dto);
+}</code></pre>
+                </div>
+              </div>
+
+              <!-- Transaction Pipeline Card -->
+              <div class="pipeline-card">
+                <div class="pipeline-header">
+                  <span>Execution Pipeline</span>
+                  <span class="pipeline-badge">Sub-50ms p99</span>
+                </div>
+                <div class="pipeline-flow">
+                  <div class="pipeline-node">
+                    <span class="pipeline-idx">01. INGRESS</span>
+                    <span class="pipeline-name">Client Request</span>
+                    <span class="pipeline-sub">POST /transfers</span>
+                  </div>
+                  <div class="pipeline-arrow">&rarr;</div>
+                  <div class="pipeline-node">
+                    <span class="pipeline-idx">02. GUARD</span>
+                    <span class="pipeline-name">Idempotency</span>
+                    <span class="pipeline-sub">SHA-256 Cache</span>
+                  </div>
+                  <div class="pipeline-arrow">&rarr;</div>
+                  <div class="pipeline-node">
+                    <span class="pipeline-idx">03. MUTATE</span>
+                    <span class="pipeline-name">Row Lock</span>
+                    <span class="pipeline-sub">FOR UPDATE tx</span>
+                  </div>
+                  <div class="pipeline-arrow">&rarr;</div>
+                  <div class="pipeline-node">
+                    <span class="pipeline-idx">04. DISPATCH</span>
+                    <span class="pipeline-name">HMAC Webhook</span>
+                    <span class="pipeline-sub">SHA-256 Sign</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Preview Frame -->
+              <div class="deep-preview-frame">
+                <img
+                  src="img/ricarut.png"
+                  alt="Ricarut Financial Infrastructure Platform UI"
+                  loading="lazy"
+                />
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="case-actions">
-            <a
-              href="https://ricarut.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-link project-link--primary"
-              >Live Platform ↗</a
-            >
-            <a
-              href="https://ricarut.vercel.app/docs"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-link project-link--secondary"
-              >View Docs ↗</a
-            >
-            <a
-              href="https://github.com/Alex-mfoniso/FlexBank"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-link project-link--secondary"
-              >View GitHub ↗</a
-            >
+        <!-- ================= TAB 2: DEVELOPER TOOLING ================= -->
+        <div
+          class="deep-dive-content"
+          id="deep-dive-tools"
+          role="tabpanel"
+          aria-labelledby="tab-tools"
+        >
+          <div class="deep-dive-layout">
+            <!-- Left: Tooling Architecture Breakdown -->
+            <div class="deep-dive-info">
+              <div class="deep-dive-badge-row">
+                <span class="deep-badge">Developer Tooling</span>
+                <span class="deep-badge">CLI Automation</span>
+                <span class="deep-badge">VS Code Extension API</span>
+                <span class="deep-badge">AST Token Optimization</span>
+              </div>
+
+              <h2 class="deep-dive-title">
+                Developer Tooling: <span>Vite-Forge CLI</span> &amp; Gemini Coder
+              </h2>
+              <p class="deep-dive-lead">
+                Engineering specialized developer infrastructure to eliminate repetitive project setup friction and provide workspace-aware AI code generation directly inside modern development workflows.
+              </p>
+
+              <div class="deep-dive-cards">
+                <div class="deep-card">
+                  <div class="deep-card-title">
+                    <span class="deep-card-icon">01</span>
+                    <h3>Vite-Forge: Atomic Scaffolding &amp; Zero-Config DX</h3>
+                  </div>
+                  <p>
+                    Published on npm, Vite-Forge automates modern frontend project generation (React 19, TypeScript, Tailwind CSS, Vite). Instead of tedious manual package stitching, it compiles verified dependency trees, standardizes build configs, and scaffold architectures in seconds.
+                  </p>
+                </div>
+
+                <div class="deep-card">
+                  <div class="deep-card-title">
+                    <span class="deep-card-icon">02</span>
+                    <h3>Cross-Platform Portability &amp; Path Normalization</h3>
+                  </div>
+                  <p>
+                    Built to guarantee uniform execution across Windows PowerShell and Unix POSIX terminals. Normalizes backslashes, manages binary execution permissions (<code>chmod +x</code>), and resolves platform-agnostic shell spawn commands without native binary crashes.
+                  </p>
+                </div>
+
+                <div class="deep-card">
+                  <div class="deep-card-title">
+                    <span class="deep-card-icon">03</span>
+                    <h3>Gemini Coder: AST Symbol Parsing &amp; Token Optimization</h3>
+                  </div>
+                  <p>
+                    A full VS Code extension engineered with TypeScript and the VS Code Extension API. Overcomes LLM context window limits by analyzing Abstract Syntax Trees (AST) to select only pertinent import symbols, interfaces, and function signatures.
+                  </p>
+                </div>
+
+                <div class="deep-card">
+                  <div class="deep-card-title">
+                    <span class="deep-card-icon">04</span>
+                    <h3>WorkspaceEdit API &amp; Atomic Diff Application</h3>
+                  </div>
+                  <p>
+                    Generated code suggestions are applied atomically via VS Code's <code>WorkspaceEdit</code> API. Instead of blunt file overwrites, diffs are parsed and merged into the active buffer with complete undo/redo transaction history preserved.
+                  </p>
+                </div>
+              </div>
+
+              <div class="case-actions">
+                <a
+                  href="https://www.npmjs.com/package/vite-forge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link--primary"
+                  >npm Package (Vite-Forge) ↗</a
+                >
+                <a
+                  href="https://vite-forge.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link--secondary"
+                  >Vite-Forge Website ↗</a
+                >
+                <a
+                  href="https://github.com/Alex-mfoniso/gemini-vscode"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link--secondary"
+                  >Gemini Coder GitHub ↗</a
+                >
+              </div>
+            </div>
+
+            <!-- Right: CLI Terminal Box + Pipeline + Preview Frame -->
+            <div class="deep-dive-visual">
+              <!-- macOS Code Box (Terminal CLI output) -->
+              <div class="mac-window">
+                <div class="mac-bar">
+                  <span class="mac-dot mac-dot--red"></span>
+                  <span class="mac-dot mac-dot--yellow"></span>
+                  <span class="mac-dot mac-dot--green"></span>
+                  <span class="mac-title">bash — vite-forge scaffolding</span>
+                </div>
+                <div class="mac-code-wrap">
+                  <div class="code-line-numbers">
+                    01<br>02<br>03<br>04<br>05<br>06<br>07<br>08<br>09<br>10<br>11<br>12
+                  </div>
+                  <pre class="mac-code-pre"><code><span class="c-cm"># Scaffold production React + Tailwind stack in seconds</span>
+$ <span class="c-func">npx</span> vite-forge enterprise-app <span class="c-kw">--template</span> react-ts
+
+<span class="c-str">✔</span> <span class="c-type">Directory tree initialized:</span> ./enterprise-app
+<span class="c-str">✔</span> <span class="c-type">Injecting React 19 + TypeScript build target</span>
+<span class="c-str">✔</span> <span class="c-type">Configuring Tailwind CSS v4 pipeline</span>
+<span class="c-str">✔</span> <span class="c-type">Normalizing cross-platform path separators</span>
+<span class="c-str">✔</span> <span class="c-type">Writing verified package.json manifest</span>
+<span class="c-str">✔</span> <span class="c-type">Synthesizing production gitignore &amp; tsconfig</span>
+
+<span class="c-kw">✨ Project scaffolded cleanly in 1.4s!</span>
+$ <span class="c-func">cd</span> enterprise-app &amp;&amp; <span class="c-func">npm run</span> dev</code></pre>
+                </div>
+              </div>
+
+              <!-- Tooling Architecture Pipeline -->
+              <div class="pipeline-card">
+                <div class="pipeline-header">
+                  <span>CLI &amp; Extension Pipeline</span>
+                  <span class="pipeline-badge">Deterministic</span>
+                </div>
+                <div class="pipeline-flow">
+                  <div class="pipeline-node">
+                    <span class="pipeline-idx">01. INGEST</span>
+                    <span class="pipeline-name">CLI Args</span>
+                    <span class="pipeline-sub">Command flags</span>
+                  </div>
+                  <div class="pipeline-arrow">&rarr;</div>
+                  <div class="pipeline-node">
+                    <span class="pipeline-idx">02. RESOLVE</span>
+                    <span class="pipeline-name">Path Normalizer</span>
+                    <span class="pipeline-sub">POSIX / Win32</span>
+                  </div>
+                  <div class="pipeline-arrow">&rarr;</div>
+                  <div class="pipeline-node">
+                    <span class="pipeline-idx">03. COMPILE</span>
+                    <span class="pipeline-name">Template Tree</span>
+                    <span class="pipeline-sub">Atomic Write</span>
+                  </div>
+                  <div class="pipeline-arrow">&rarr;</div>
+                  <div class="pipeline-node">
+                    <span class="pipeline-idx">04. EMIT</span>
+                    <span class="pipeline-name">Ready App</span>
+                    <span class="pipeline-sub">Lockfile ready</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preview Frame -->
+              <div class="deep-preview-frame">
+                <img
+                  src="img/gemini-coder.png"
+                  alt="Gemini Coder VS Code Extension UI"
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </div>
-        </article>
-
-        <!-- Case Study 2: Vite-Forge & Gemini Coder -->
-        <article class="case-study-card">
-          <div class="case-card-header">
-            <div>
-              <h2>Case Study 02: <span>Developer Tooling</span></h2>
-              <p style="color: #94a3b8; font-size: 1.4rem; margin-top: 4px;">
-                CLI Automation (Vite-Forge) &amp; Workspace-Aware AI Extensions (Gemini Coder)
-              </p>
-            </div>
-            <span class="case-badge">Developer Tooling</span>
-          </div>
-
-          <p class="case-lead">
-            Tools engineered to eliminate friction, automate boilerplate configuration, and accelerate software development velocity through clean command-line interfaces and workspace AST integration.
-          </p>
-
-          <div class="case-grid">
-            <div class="case-block">
-              <h3>Vite-Forge: Scaffolding Architecture</h3>
-              <p>
-                Published on NPM to automate React 19, Vite, and Tailwind CSS configuration. Replaces manual dependency resolution with atomic directory scaffolding, injects standardized project architecture, and normalizes file paths across Unix POSIX and Windows shells.
-              </p>
-            </div>
-
-            <div class="case-block">
-              <h3>Gemini Coder: AST Context Optimization</h3>
-              <p>
-                A VS Code extension built with TypeScript and the VS Code Extension API. Solves token context limitations by analyzing workspace AST symbol definitions, feeding precise relevant code context to the model, and streaming diff patches via the WorkspaceEdit API.
-              </p>
-            </div>
-
-            <div class="case-block">
-              <h3>Cross-Platform Portability</h3>
-              <p>
-                CLI tools must function deterministically across developer environments. Vite-Forge enforces cross-platform compatibility by handling binary execution permissions, Windows backslash path escaping, and NPM package manager resolution.
-              </p>
-            </div>
-
-            <div class="case-block">
-              <h3>Developer Experience &amp; Maintainability</h3>
-              <p>
-                Designed with zero runtime dependencies beyond necessary build tools. Codebases are organized into modular handlers, separating CLI command parsing, template generation, and package installation logic for long-term maintainability.
-              </p>
-            </div>
-          </div>
-
-          <div class="case-actions">
-            <a
-              href="https://www.npmjs.com/package/vite-forge"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-link project-link--primary"
-              >npm Package (Vite-Forge) ↗</a
-            >
-            <a
-              href="https://vite-forge.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-link project-link--secondary"
-              >Vite-Forge Website ↗</a
-            >
-            <a
-              href="https://github.com/Alex-mfoniso/gemini-vscode"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-link project-link--secondary"
-              >Gemini Coder GitHub ↗</a
-            >
-          </div>
-        </article>
+        </div>
       </div>
     </section>
     <!-- End Engineering Case Studies Section -->
@@ -643,35 +832,63 @@
         </div>
         <div class="philosophy-grid">
           <div class="philosophy-card">
-            <span class="philosophy-num">PRINCIPLE 01</span>
+            <div class="philosophy-card-top">
+              <span class="philosophy-num">// 01 ARCHITECTURE</span>
+              <span class="philosophy-tag">Defensive</span>
+            </div>
             <h3>Defensive Design Over Assumptions</h3>
             <p>
               Networks partition, clients retry aggressively, and hardware fails. Software must be engineered to fail safely, enforce idempotency natively, and maintain transactional boundaries under partial failures.
             </p>
+            <div class="philosophy-footer">
+              <code>Idempotency-Key</code>
+              <code>Fault Isolation</code>
+            </div>
           </div>
 
           <div class="philosophy-card">
-            <span class="philosophy-num">PRINCIPLE 02</span>
+            <div class="philosophy-card-top">
+              <span class="philosophy-num">// 02 STORAGE</span>
+              <span class="philosophy-tag">Integrity</span>
+            </div>
             <h3>Data Integrity as a First Principle</h3>
             <p>
               A frontend can be rewritten overnight; corrupted database state cannot. Schemas must enforce relational constraints, double-entry balance invariants, and explicit transaction locks at the storage tier.
             </p>
+            <div class="philosophy-footer">
+              <code>ACID Transactions</code>
+              <code>Zero-Sum Ledger</code>
+            </div>
           </div>
 
           <div class="philosophy-card">
-            <span class="philosophy-num">PRINCIPLE 03</span>
+            <div class="philosophy-card-top">
+              <span class="philosophy-num">// 03 VERIFICATION</span>
+              <span class="philosophy-tag">Correctness</span>
+            </div>
             <h3>Automated Verification as Living Proof</h3>
             <p>
               If a critical user path or ledger calculation isn't tested with automated Playwright or integration suites, it is broken until proven otherwise. Automated tests are living contracts enabling fearless refactoring.
             </p>
+            <div class="philosophy-footer">
+              <code>E2E Playwright</code>
+              <code>Deterministic Tests</code>
+            </div>
           </div>
 
           <div class="philosophy-card">
-            <span class="philosophy-num">PRINCIPLE 04</span>
+            <div class="philosophy-card-top">
+              <span class="philosophy-num">// 04 VELOCITY</span>
+              <span class="philosophy-tag">Automation</span>
+            </div>
             <h3>Developer Velocity Through Tooling</h3>
             <p>
               Repetitive setup and boilerplate drag down engineering momentum. Authoring CLIs like Vite-Forge and editor extensions like Gemini Coder multiplies the productivity of entire engineering teams.
             </p>
+            <div class="philosophy-footer">
+              <code>CLI Automation</code>
+              <code>AST Optimization</code>
+            </div>
           </div>
         </div>
       </div>

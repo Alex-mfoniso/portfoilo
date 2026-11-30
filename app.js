@@ -68,3 +68,31 @@ if (heroName) {
 		startHeroTypewriter();
 	}, { once: false });
 }
+
+// Engineering Deep Dives Tab Switching
+const deepDiveTabs = document.querySelectorAll('.deep-dive-tab');
+const deepDivePanels = document.querySelectorAll('.deep-dive-content');
+
+if (deepDiveTabs.length > 0) {
+	deepDiveTabs.forEach((tab) => {
+		tab.addEventListener('click', () => {
+			const targetId = tab.getAttribute('data-target');
+
+			deepDiveTabs.forEach((t) => {
+				t.classList.remove('active');
+				t.setAttribute('aria-selected', 'false');
+			});
+			tab.classList.add('active');
+			tab.setAttribute('aria-selected', 'true');
+
+			deepDivePanels.forEach((panel) => {
+				if (panel.id === targetId) {
+					panel.classList.add('active');
+				} else {
+					panel.classList.remove('active');
+				}
+			});
+		});
+	});
+}
+
