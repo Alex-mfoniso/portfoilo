@@ -348,7 +348,7 @@ p {
 #hero .hero {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 50px;
+  padding: 110px 50px 40px;
   justify-content: flex-start;
 }
 #hero h1 {
@@ -419,14 +419,41 @@ p {
 }
 
 /* End Hero Section */
+.hero-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.hero-avail-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10b981;
+}
 #hero .hero-tagline {
   font-size: 2.2rem;
   font-weight: 700;
   color: crimson;
   letter-spacing: 0.08rem;
   margin-top: 14px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   text-transform: uppercase;
+}
+#hero .hero-intro {
+  font-size: 1.6rem;
+  color: #cbd5e1;
+  line-height: 2.7rem;
+  max-width: 750px;
+  margin-top: 14px;
 }
 #hero .hero-cta-wrap {
   display: flex;
@@ -446,6 +473,20 @@ p {
   background-color: #fff;
   color: #111;
 }
+.hero-social-links {
+  display: flex;
+  gap: 18px;
+  margin-top: 20px;
+}
+.hero-social-links a {
+  font-size: 1.4rem;
+  color: #94a3b8;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.hero-social-links a:hover {
+  color: crimson;
+}
 
 /* Services Section */
 #services .services {
@@ -453,22 +494,26 @@ p {
   text-align: center;
   max-width: 1500px;
   margin: 0 auto;
-  padding: 100px 0;
+  padding: 100px 20px;
 }
 #services .service-top {
-  max-width: 700px;
+  max-width: 780px;
   margin: 0 auto;
 }
+#services .service-top p {
+  color: #cbd5e1;
+  font-size: 1.6rem;
+  line-height: 2.7rem;
+}
 #services .service-bottom {
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
   margin-top: 50px;
   width: 100%;
 }
 #services .service-item {
-  flex-basis: 85%;
+  width: 100%;
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
@@ -477,12 +522,13 @@ p {
   border-radius: 10px;
   background-image: url(./img/img-1.png);
   background-size: cover;
-  margin: 12px 2%;
   position: relative;
   z-index: 1;
   overflow: hidden;
   height: auto;
   align-self: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 #services .service-item::after {
   content: "";
@@ -492,13 +538,13 @@ p {
   height: 100%;
   width: 100%;
   background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
-  opacity: 0.9;
+  opacity: 0.92;
   z-index: -1;
 }
 #services .service-bottom .icon {
-  height: 80px;
-  width: 80px;
-  margin-bottom: 20px;
+  height: 70px;
+  width: 70px;
+  margin-bottom: 18px;
 }
 #services .service-item h2 {
   font-size: 2rem;
@@ -510,10 +556,11 @@ p {
   align-items: center;
 }
 #services .service-item p {
-  color: white;
+  color: #e2e8f0;
   text-align: left;
   flex-grow: 1;
   line-height: 2.4rem;
+  font-size: 1.45rem;
 }
 /* End Services Section */
 
@@ -732,6 +779,243 @@ p {
 }
 /* End Projects section */
 
+/* ==========================================================================
+   Engineering Case Studies (Deep Dives)
+   ========================================================================== */
+#case-study {
+  background-color: #141b24;
+}
+#case-study .case-study {
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 20px;
+}
+#case-study .case-study-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 50px;
+}
+#case-study .case-study-header p {
+  color: #cbd5e1;
+  font-size: 1.6rem;
+  line-height: 2.7rem;
+  margin-top: 12px;
+}
+.case-study-card {
+  width: 100%;
+  background-image: linear-gradient(60deg, #202936 0%, #374151 100%);
+  border-radius: 12px;
+  padding: 36px 32px;
+  margin-bottom: 34px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.case-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 16px;
+}
+.case-card-header h2 {
+  font-size: 2.6rem;
+  color: #fff;
+  font-weight: 700;
+}
+.case-card-header h2 span {
+  color: crimson;
+}
+.case-badge {
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fbc0c9;
+  background: rgba(220, 20, 60, 0.2);
+  border: 1px solid crimson;
+  padding: 6px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.08rem;
+}
+.case-lead {
+  font-size: 1.6rem;
+  color: #f1f5f9;
+  line-height: 2.8rem;
+  margin-bottom: 24px;
+}
+.case-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+@media only screen and (min-width: 768px) {
+  .case-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.case-block {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 8px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.case-block h3 {
+  font-size: 1.8rem;
+  color: crimson;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.case-block p {
+  font-size: 1.45rem;
+  color: #cbd5e1;
+  line-height: 2.5rem;
+}
+.case-block code {
+  background: rgba(0, 0, 0, 0.4);
+  color: #38bdf8;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 1.3rem;
+}
+.case-diagram-box {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 24px 0;
+}
+.case-diagram-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: crimson;
+  text-transform: uppercase;
+  letter-spacing: 0.08rem;
+  margin-bottom: 16px;
+}
+.case-diagram-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.case-flow-step {
+  display: flex;
+  flex-direction: column;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 12px 14px;
+  flex: 1;
+  min-width: 140px;
+}
+.case-step-idx {
+  font-size: 1.1rem;
+  color: crimson;
+  font-weight: 700;
+  font-family: monospace;
+}
+.case-step-name {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 2px 0;
+}
+.case-step-desc {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+}
+.case-flow-arrow {
+  color: crimson;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.case-actions .project-link {
+  color: white !important;
+}
+.case-actions .project-link--primary {
+  background-color: crimson !important;
+  border-color: crimson !important;
+  color: white !important;
+}
+.case-actions .project-link--secondary {
+  background-color: transparent !important;
+  border-color: crimson !important;
+  color: white !important;
+}
+.case-actions .project-link--secondary:hover {
+  background-color: crimson !important;
+  color: white !important;
+}
+
+/* ==========================================================================
+   Engineering Philosophy Section
+   ========================================================================== */
+#philosophy {
+  background-color: #0b0f17;
+}
+#philosophy .philosophy {
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 20px;
+}
+#philosophy .philosophy-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 50px;
+}
+#philosophy .philosophy-header p {
+  color: #cbd5e1;
+  font-size: 1.6rem;
+  line-height: 2.7rem;
+  margin-top: 10px;
+}
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+.philosophy-card {
+  background-image: linear-gradient(60deg, #202936 0%, #374151 100%);
+  border-radius: 10px;
+  padding: 28px;
+  border-left: 4px solid crimson;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+.philosophy-num {
+  font-size: 1.3rem;
+  color: #fbc0c9;
+  font-weight: 700;
+  font-family: monospace;
+  margin-bottom: 8px;
+}
+.philosophy-card h3 {
+  font-size: 1.85rem;
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.philosophy-card p {
+  font-size: 1.4rem;
+  color: #e2e8f0;
+  line-height: 2.4rem;
+}
+
 /* About Section */
 #about .about {
   flex-direction: column-reverse;
@@ -931,12 +1215,16 @@ p {
 
   /* Services Section */
   #services .service-bottom {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
     align-items: stretch;
   }
   #services .service-bottom .service-item {
-    flex-basis: 45%;
-    margin: 2.5%;
-    height: auto;
+    flex-basis: auto;
+    margin: 0;
+    width: 100%;
+    height: 100%;
     align-self: stretch;
   }
   /* End Services Section */
@@ -1040,7 +1328,9 @@ p {
     display: inline-block;
   }
   #header .nav-list ul li a {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
+    padding: 8px 12px;
+    letter-spacing: 0.08rem;
   }
   #header .nav-list ul a:after {
     display: none;
@@ -1048,12 +1338,16 @@ p {
   /* End header */
 
   #services .service-bottom {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
     align-items: stretch;
   }
   #services .service-bottom .service-item {
-    flex-basis: 18%;
-    margin: 1%;
-    height: auto;
+    flex-basis: auto;
+    margin: 0;
+    width: 100%;
+    height: 100%;
     align-self: stretch;
   }
 }

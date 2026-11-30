@@ -29,6 +29,8 @@
               <li><a href="#hero" data-after="Home">Home</a></li>
               <li><a href="#services" data-after="Skills">Skills</a></li>
               <li><a href="#projects" data-after="Projects">Projects</a></li>
+              <li><a href="#case-study" data-after="Deep Dive">Deep Dive</a></li>
+              <li><a href="#philosophy" data-after="Philosophy">Philosophy</a></li>
               <li><a href="#about" data-after="About">About</a></li>
               <li><a href="#experience" data-after="Experience">Experience</a></li>
               <li><a href="#contact" data-after="Contact">Contact</a></li>
@@ -43,17 +45,27 @@
     <section id="hero">
       <div class="hero container">
         <div>
+          <div class="hero-availability">
+            <span class="hero-avail-dot"></span> Available for Software Engineering Roles · Lagos, Nigeria &amp; Remote
+          </div>
           <h1>Hello, <span></span></h1>
           <h1>My Name is <span></span></h1>
           <h1>Alexander <span></span></h1>
           <p class="hero-tagline">I engineer software that solves real problems.</p>
+          <p class="hero-intro">
+            I build full-stack applications, financial infrastructure, and developer tools, with an uncompromising focus on reliable backend systems, thoughtful architecture, and verified engineering decisions.
+          </p>
           <p class="hero-typewriter" aria-live="polite">
             <span class="hero-typewriter__text"></span>
             <span class="hero-typewriter__cursor" aria-hidden="true"></span>
           </p>
           <div class="hero-cta-wrap">
-            <a href="#projects" type="button" class="cta">Explore My Work</a>
+            <a href="#projects" type="button" class="cta">Explore Selected Work</a>
             <a href="Alexander%20Mfoniso%20cv.pdf" download class="cta cta-resume">Download Résumé</a>
+          </div>
+          <div class="hero-social-links">
+            <a href="https://github.com/Alex-mfoniso" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+            <a href="mailto:alexandermfoniso18@gmail.com">Direct Email ↗</a>
           </div>
         </div>
       </div>
@@ -66,7 +78,7 @@
         <div class="service-top">
           <h1 class="section-title">Technical <span>Skills</span></h1>
           <p>
-            I build reliable web applications, developer tools, and financial infrastructure with an emphasis on backend correctness, API security, and automated testing.
+            Engineering capabilities organized by discipline, emphasizing system correctness, data integrity, and automated testing rather than unmeasured vanity bars.
           </p>
         </div>
         <div class="service-bottom">
@@ -79,19 +91,31 @@
             </div>
             <h2>Frontend Engineering</h2>
             <p>
-              React, TypeScript, JavaScript, Tailwind CSS, Vite, React Native. Architecting fast, responsive, and accessible user interfaces with modular component hierarchies, resilient state management, and optimized asset delivery.
+              React, Next.js, TypeScript, JavaScript, Tailwind CSS, Vite. Architecting fast, responsive, and accessible user interfaces with modular component hierarchies, resilient state management, and optimized asset delivery.
             </p>
           </div>
           <div class="service-item">
             <div class="icon">
               <img
                 src="https://img.icons8.com/bubbles/100/000000/services.png"
-                alt="Backend Development"
+                alt="Backend Engineering"
               />
             </div>
-            <h2>Backend &amp; Applications</h2>
+            <h2>Backend Engineering</h2>
             <p>
-              Node.js, Python, Java, Spring Boot, REST APIs. Designing robust server architectures, idempotent financial endpoints, event-driven pipelines, HMAC webhook authentication, and background job processing for high-concurrency systems.
+              Node.js, Java, Spring Boot, Python, Flask, REST APIs. Designing robust server architectures, idempotent financial endpoints, event-driven pipelines, HMAC webhook authentication, and background job processing for high-concurrency systems.
+            </p>
+          </div>
+          <div class="service-item">
+            <div class="icon">
+              <img
+                src="https://img.icons8.com/bubbles/100/000000/services.png"
+                alt="Mobile Development"
+              />
+            </div>
+            <h2>Mobile Development</h2>
+            <p>
+              React Native, Expo, Cross-Platform Architecture. Engineering responsive mobile applications with smooth gesture interactions, offline-first client storage, and performant REST API synchronization.
             </p>
           </div>
           <div class="service-item">
@@ -110,6 +134,18 @@
             <div class="icon">
               <img
                 src="https://img.icons8.com/bubbles/100/000000/services.png"
+                alt="DevOps and Infrastructure"
+              />
+            </div>
+            <h2>DevOps &amp; Infrastructure</h2>
+            <p>
+              Docker, GitHub Actions, CI/CD, Linux Shell. Containerizing isolated runtime environments, writing automated continuous integration workflows, and managing reproducible build and deployment pipelines.
+            </p>
+          </div>
+          <div class="service-item">
+            <div class="icon">
+              <img
+                src="https://img.icons8.com/bubbles/100/000000/services.png"
                 alt="Testing and Quality"
               />
             </div>
@@ -122,12 +158,12 @@
             <div class="icon">
               <img
                 src="https://img.icons8.com/bubbles/100/000000/services.png"
-                alt="Tools and Workflow"
+                alt="Developer Tools"
               />
             </div>
-            <h2>Tools, DevOps &amp; Workflow</h2>
+            <h2>Developer Tools</h2>
             <p>
-              Docker, Git, GitHub, Linux Shell, NPM Package Scaffolding, CI/CD. Containerizing isolated runtime environments, authoring open-source developer tooling, and building automated CI/CD pipelines for continuous delivery.
+              NPM CLI Scaffolding, VS Code Extension API, Webpack. Authoring developer productivity tools, open-source terminal scaffolders, and editor extensions that accelerate developer velocity and simplify workflows.
             </p>
           </div>
         </div>
@@ -399,6 +435,251 @@
       </div>
     </section>
     <!-- End Projects Section -->
+
+    <!-- Engineering Case Studies Section -->
+    <section id="case-study">
+      <div class="case-study container">
+        <div class="case-study-header">
+          <h1 class="section-title">Engineering <span>Deep Dives</span></h1>
+          <p>
+            Rigorous architectural breakdowns of core engineering systems: failure modes, concurrency, idempotency, data integrity, and cryptographic security.
+          </p>
+        </div>
+
+        <!-- Case Study 1: Ricarut -->
+        <article class="case-study-card">
+          <div class="case-card-header">
+            <div>
+              <h2>Case Study 01: <span>Ricarut</span></h2>
+              <p style="color: #94a3b8; font-size: 1.4rem; margin-top: 4px;">
+                Financial Infrastructure, Double-Entry Ledger Engine &amp; Idempotent API Platform
+              </p>
+            </div>
+            <span class="case-badge">Flagship System</span>
+          </div>
+
+          <p class="case-lead">
+            Ricarut is a developer-first financial infrastructure platform designed to solve double-spend hazards, concurrency balance drift, and webhook delivery correctness across distributed financial operations.
+          </p>
+
+          <div class="case-grid">
+            <div class="case-block">
+              <h3>1. The Problem Being Solved</h3>
+              <p>
+                In distributed financial APIs, network timeouts and client retries create severe vulnerabilities: duplicate debiting of balances, floating-point precision drift, and race conditions when parallel requests hit the same account before balance checks finish.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h3>2. Concurrency &amp; Row-Level Locking</h3>
+              <p>
+                To eliminate race conditions, balance mutations execute within explicit PostgreSQL database transactions using row-level locking (<code>SELECT ... FOR UPDATE</code>). Concurrent transfer attempts serialize at the database lock level, preventing balance corruption.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h3>3. Atomic Double-Entry Ledger</h3>
+              <p>
+                Balances are not stored as mutable single columns. Instead, money movement is governed by immutable double-entry journal entries. Every transfer writes balanced debit and credit lines, enforcing the zero-sum invariant <code>sum(credits) + sum(debits) = 0</code>.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h3>4. Idempotency Key Lifecycle</h3>
+              <p>
+                Mutating endpoints require an <code>Idempotency-Key</code> header. Upon receipt, a SHA-256 hash of the request payload is verified against cache. Replayed requests return identical cached HTTP 201 responses with zero additional database mutation.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h3>5. HMAC-SHA256 Webhook Security</h3>
+              <p>
+                Outbound webhooks are cryptographically signed using <code>HMAC-SHA256</code> computed over a timestamp header and canonical JSON payload. Integrators verify signatures and reject events outside a 300-second window, neutralizing replay attacks.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h3>6. Testing Strategy &amp; Sandbox</h3>
+              <p>
+                Engineered with automated Playwright end-to-end journey suites verifying multi-step transfers and sandbox mock clocks. Unit test matrices assert zero-sum balance invariants under simulated concurrent requests.
+              </p>
+            </div>
+          </div>
+
+          <!-- Transaction Lifecycle Flow -->
+          <div class="case-diagram-box">
+            <div class="case-diagram-title">Transaction &amp; Webhook Execution Flow</div>
+            <div class="case-diagram-flow">
+              <div class="case-flow-step">
+                <span class="case-step-idx">STEP 01</span>
+                <span class="case-step-name">Client Request</span>
+                <span class="case-step-sub">POST /transfers with Idempotency-Key</span>
+              </div>
+              <div class="case-flow-arrow">→</div>
+              <div class="case-flow-step">
+                <span class="case-step-idx">STEP 02</span>
+                <span class="case-step-name">Idempotency Guard</span>
+                <span class="case-step-sub">SHA-256 hash verification &amp; cache lookup</span>
+              </div>
+              <div class="case-flow-arrow">→</div>
+              <div class="case-flow-step">
+                <span class="case-step-idx">STEP 03</span>
+                <span class="case-step-name">ACID Ledger Lock</span>
+                <span class="case-step-sub">Row lock + double-entry balancing entries</span>
+              </div>
+              <div class="case-flow-arrow">→</div>
+              <div class="case-flow-step">
+                <span class="case-step-idx">STEP 04</span>
+                <span class="case-step-name">HMAC Webhook</span>
+                <span class="case-step-sub">Signed event dispatch with timestamp header</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-actions">
+            <a
+              href="https://ricarut.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link project-link--primary"
+              >Live Platform ↗</a
+            >
+            <a
+              href="https://ricarut.vercel.app/docs"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link project-link--secondary"
+              >View Docs ↗</a
+            >
+            <a
+              href="https://github.com/Alex-mfoniso/FlexBank"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link project-link--secondary"
+              >View GitHub ↗</a
+            >
+          </div>
+        </article>
+
+        <!-- Case Study 2: Vite-Forge & Gemini Coder -->
+        <article class="case-study-card">
+          <div class="case-card-header">
+            <div>
+              <h2>Case Study 02: <span>Developer Tooling</span></h2>
+              <p style="color: #94a3b8; font-size: 1.4rem; margin-top: 4px;">
+                CLI Automation (Vite-Forge) &amp; Workspace-Aware AI Extensions (Gemini Coder)
+              </p>
+            </div>
+            <span class="case-badge">Developer Tooling</span>
+          </div>
+
+          <p class="case-lead">
+            Tools engineered to eliminate friction, automate boilerplate configuration, and accelerate software development velocity through clean command-line interfaces and workspace AST integration.
+          </p>
+
+          <div class="case-grid">
+            <div class="case-block">
+              <h3>Vite-Forge: Scaffolding Architecture</h3>
+              <p>
+                Published on NPM to automate React 19, Vite, and Tailwind CSS configuration. Replaces manual dependency resolution with atomic directory scaffolding, injects standardized project architecture, and normalizes file paths across Unix POSIX and Windows shells.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h3>Gemini Coder: AST Context Optimization</h3>
+              <p>
+                A VS Code extension built with TypeScript and the VS Code Extension API. Solves token context limitations by analyzing workspace AST symbol definitions, feeding precise relevant code context to the model, and streaming diff patches via the WorkspaceEdit API.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h3>Cross-Platform Portability</h3>
+              <p>
+                CLI tools must function deterministically across developer environments. Vite-Forge enforces cross-platform compatibility by handling binary execution permissions, Windows backslash path escaping, and NPM package manager resolution.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h3>Developer Experience &amp; Maintainability</h3>
+              <p>
+                Designed with zero runtime dependencies beyond necessary build tools. Codebases are organized into modular handlers, separating CLI command parsing, template generation, and package installation logic for long-term maintainability.
+              </p>
+            </div>
+          </div>
+
+          <div class="case-actions">
+            <a
+              href="https://www.npmjs.com/package/vite-forge"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link project-link--primary"
+              >npm Package (Vite-Forge) ↗</a
+            >
+            <a
+              href="https://vite-forge.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link project-link--secondary"
+              >Vite-Forge Website ↗</a
+            >
+            <a
+              href="https://github.com/Alex-mfoniso/gemini-vscode"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link project-link--secondary"
+              >Gemini Coder GitHub ↗</a
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- End Engineering Case Studies Section -->
+
+    <!-- Engineering Philosophy Section -->
+    <section id="philosophy">
+      <div class="philosophy container">
+        <div class="philosophy-header">
+          <h1 class="section-title">Engineering <span>Philosophy</span></h1>
+          <p>
+            Core architectural principles that guide how I design, implement, and maintain software systems.
+          </p>
+        </div>
+        <div class="philosophy-grid">
+          <div class="philosophy-card">
+            <span class="philosophy-num">PRINCIPLE 01</span>
+            <h3>Defensive Design Over Assumptions</h3>
+            <p>
+              Networks partition, clients retry aggressively, and hardware fails. Software must be engineered to fail safely, enforce idempotency natively, and maintain transactional boundaries under partial failures.
+            </p>
+          </div>
+
+          <div class="philosophy-card">
+            <span class="philosophy-num">PRINCIPLE 02</span>
+            <h3>Data Integrity as a First Principle</h3>
+            <p>
+              A frontend can be rewritten overnight; corrupted database state cannot. Schemas must enforce relational constraints, double-entry balance invariants, and explicit transaction locks at the storage tier.
+            </p>
+          </div>
+
+          <div class="philosophy-card">
+            <span class="philosophy-num">PRINCIPLE 03</span>
+            <h3>Automated Verification as Living Proof</h3>
+            <p>
+              If a critical user path or ledger calculation isn't tested with automated Playwright or integration suites, it is broken until proven otherwise. Automated tests are living contracts enabling fearless refactoring.
+            </p>
+          </div>
+
+          <div class="philosophy-card">
+            <span class="philosophy-num">PRINCIPLE 04</span>
+            <h3>Developer Velocity Through Tooling</h3>
+            <p>
+              Repetitive setup and boilerplate drag down engineering momentum. Authoring CLIs like Vite-Forge and editor extensions like Gemini Coder multiplies the productivity of entire engineering teams.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Engineering Philosophy Section -->
 
     <!-- About Section -->
     <section id="about">
