@@ -1,577 +1,954 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Alexander Mfoniso | Software Engineer — AlexOS</title>
     <meta
       name="description"
-      content="Portfolio of Alexander Mfoniso, Software Engineer building reliable web applications, developer tools, and digital products across React, TypeScript, Python, and Java."
+      content="Alexander Mfoniso — Software Engineer. Interactive developer workstation showcasing web applications, developer tooling, financial infrastructure, and systems."
     />
-    <link rel="stylesheet" href="style.css" />
-    <title>Alexander Mfoniso | Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
   </head>
+  <body class="theme-crimson">
+    <!-- Desktop Environment Container -->
+    <div id="desktop-env">
+      <!-- Ambient Glow / Wallpapers -->
+      <div class="wallpaper-glow wallpaper-glow--1"></div>
+      <div class="wallpaper-glow wallpaper-glow--2"></div>
+      <div class="desktop-grid-overlay"></div>
 
-  <body>
-    <!-- Header -->
-    <section id="header">
-      <div class="header container">
-        <div class="nav-bar">
-          <div class="brand">
-            <a href="#hero">
-              <h1><span>A</span>lexander <span>M</span>foniso</h1>
-            </a>
-          </div>
-          <div class="nav-list">
-            <div class="hamburger">
-              <div class="bar"></div>
+      <!-- Top Menu Bar -->
+      <header id="menu-bar">
+        <div class="menu-bar__left">
+          <div class="menu-item menu-item--logo" id="os-menu-trigger">
+            <span class="os-logo">⚡</span>
+            <span class="os-name">AlexOS</span>
+            <div class="menu-dropdown" id="os-dropdown">
+              <div class="dropdown-header">
+                <strong>Alexander Mfoniso</strong>
+                <span>Software Engineer</span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" data-action="open-app" data-target="win-about">About This Engineer</button>
+              <button class="dropdown-item" data-action="open-app" data-target="win-projects">Browse Projects</button>
+              <button class="dropdown-item" data-action="open-app" data-target="win-terminal">Open Terminal</button>
+              <button class="dropdown-item" data-action="open-app" data-target="win-code">Launch Code Studio</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" data-action="reset-windows">Tile Windows</button>
+              <button class="dropdown-item" data-action="download-cv">Download CV (PDF)</button>
             </div>
-            <ul>
-              <li><a href="#hero" data-after="Home">Home</a></li>
-              <li><a href="#services" data-after="Skills">Skills</a></li>
-              <li><a href="#projects" data-after="Projects">Projects</a></li>
-              <li><a href="#about" data-after="About">About</a></li>
-              <li><a href="#experience" data-after="Experience">Experience</a></li>
-              <li><a href="#contact" data-after="Contact">Contact</a></li>
-            </ul>
+          </div>
+          <div class="menu-item active-app-label" id="current-app-name">Finder</div>
+          <div class="menu-item menu-item--desktop-only" data-action="open-app" data-target="win-projects">Projects</div>
+          <div class="menu-item menu-item--desktop-only" data-action="open-app" data-target="win-code">Code</div>
+          <div class="menu-item menu-item--desktop-only" data-action="open-app" data-target="win-terminal">Terminal</div>
+          <div class="menu-item menu-item--desktop-only" data-action="open-app" data-target="win-contact">Contact</div>
+        </div>
+
+        <div class="menu-bar__right">
+          <div class="status-pill status-pill--available">
+            <span class="pulse-dot"></span>
+            <span class="status-text">Available for Roles</span>
+          </div>
+
+          <button class="menu-icon-btn" id="sound-toggle" title="Toggle Sound FX">
+            <span class="icon">🔊</span>
+          </button>
+
+          <button class="menu-icon-btn" id="theme-toggle" title="Switch Theme">
+            <span class="icon">🎨</span>
+          </button>
+
+          <a href="https://github.com/Alex-mfoniso" target="_blank" rel="noopener noreferrer" class="menu-icon-btn" title="GitHub Profile">
+            <span class="icon">🐙</span>
+          </a>
+
+          <div class="menu-item clock" id="system-clock">
+            Mon Nov 30 14:35
           </div>
         </div>
-      </div>
-    </section>
-    <!-- End Header -->
+      </header>
 
-    <!-- Hero Section  -->
-    <section id="hero">
-      <div class="hero container">
-        <div>
-          <h1>Hello, <span></span></h1>
-          <h1>My Name is <span></span></h1>
-          <h1>Alexander <span></span></h1>
-          <p class="hero-typewriter" aria-live="polite">
-            <span class="hero-typewriter__text"></span>
-            <span class="hero-typewriter__cursor" aria-hidden="true"></span>
-          </p>
-          <a href="#projects" type="button" class="cta">Explore My Work</a>
-        </div>
-      </div>
-    </section>
-    <!-- End Hero Section  -->
+      <!-- Main Desktop Area -->
+      <main id="desktop">
+        <!-- Desktop Shortcuts Grid -->
+        <div class="desktop-icons" id="desktop-icons-container">
+          <div class="desktop-icon" tabindex="0" data-app="win-projects">
+            <div class="icon-badge icon-badge--folder">
+              <span>📁</span>
+            </div>
+            <span class="icon-label">Projects</span>
+          </div>
 
-    <!-- Service / Skills Section -->
-    <section id="services">
-      <div class="services container">
-        <div class="service-top">
-          <h1 class="section-title">Technical <span>Skills</span></h1>
-          <p>
-            I build reliable web applications, developer tools, and digital products that solve practical problems across frontend engineering, application development, API integration, and software testing.
-          </p>
+          <div class="desktop-icon" tabindex="0" data-app="win-code">
+            <div class="icon-badge icon-badge--code">
+              <span>📝</span>
+            </div>
+            <span class="icon-label">Code Studio</span>
+          </div>
+
+          <div class="desktop-icon" tabindex="0" data-app="win-terminal">
+            <div class="icon-badge icon-badge--terminal">
+              <span>💻</span>
+            </div>
+            <span class="icon-label">Terminal</span>
+          </div>
+
+          <div class="desktop-icon" tabindex="0" data-app="win-about">
+            <div class="icon-badge icon-badge--user">
+              <span>👤</span>
+            </div>
+            <span class="icon-label">About Me</span>
+          </div>
+
+          <div class="desktop-icon" tabindex="0" data-app="win-skills">
+            <div class="icon-badge icon-badge--skills">
+              <span>🛠️</span>
+            </div>
+            <span class="icon-label">Tech Stack</span>
+          </div>
+
+          <div class="desktop-icon" tabindex="0" data-app="win-resume">
+            <div class="icon-badge icon-badge--pdf">
+              <span>📄</span>
+            </div>
+            <span class="icon-label">Resume.pdf</span>
+          </div>
+
+          <div class="desktop-icon" tabindex="0" data-app="win-contact">
+            <div class="icon-badge icon-badge--mail">
+              <span>✉️</span>
+            </div>
+            <span class="icon-label">Contact</span>
+          </div>
         </div>
-        <div class="service-bottom">
-          <div class="service-item">
-            <div class="icon">
-              <img
-                src="https://img.icons8.com/bubbles/100/000000/services.png"
-                alt="Frontend Engineering"
+
+        <!-- ========================================================= -->
+        <!-- WINDOW 1: PROJECTS (FINDER) -->
+        <!-- ========================================================= -->
+        <div class="os-window is-open" id="win-projects" style="top: 60px; left: 80px; width: 880px; height: 560px;" data-app-name="Projects Explorer">
+          <div class="window-header">
+            <div class="window-controls">
+              <button class="win-btn win-btn--close" title="Close"></button>
+              <button class="win-btn win-btn--minimize" title="Minimize"></button>
+              <button class="win-btn win-btn--maximize" title="Maximize"></button>
+            </div>
+            <div class="window-title">
+              <span class="win-icon">📁</span>
+              <span>Projects Explorer — Alexander Mfoniso</span>
+            </div>
+            <div class="window-header-actions">
+              <span class="badge badge--counter">8 Items</span>
+            </div>
+          </div>
+
+          <div class="window-body window-body--finder">
+            <!-- Sidebar Navigation -->
+            <aside class="finder-sidebar">
+              <div class="sidebar-group">
+                <span class="sidebar-title">Categories</span>
+                <button class="sidebar-item active" data-filter="all">
+                  <span>📂</span> All Projects <span class="count">8</span>
+                </button>
+                <button class="sidebar-item" data-filter="dev-tools">
+                  <span>⚙️</span> Developer Tools <span class="count">3</span>
+                </button>
+                <button class="sidebar-item" data-filter="fintech">
+                  <span>💳</span> Financial Tech <span class="count">2</span>
+                </button>
+                <button class="sidebar-item" data-filter="web-apps">
+                  <span>🌐</span> Web Applications <span class="count">3</span>
+                </button>
+              </div>
+
+              <div class="sidebar-group">
+                <span class="sidebar-title">Quick Links</span>
+                <a href="https://github.com/Alex-mfoniso" target="_blank" rel="noopener noreferrer" class="sidebar-item">
+                  <span>🐙</span> GitHub Profile
+                </a>
+                <a href="https://www.npmjs.com/package/vite-forge" target="_blank" rel="noopener noreferrer" class="sidebar-item">
+                  <span>📦</span> npm Packages
+                </a>
+              </div>
+            </aside>
+
+            <!-- Projects Grid Content -->
+            <section class="finder-content">
+              <div class="projects-grid">
+                <!-- Project 1: Ricarut -->
+                <article class="project-card" data-category="fintech dev-tools">
+                  <div class="project-card__preview">
+                    <img src="./img/ricarut.png" alt="Ricarut Platform" loading="lazy" />
+                    <span class="project-pill">Featured #1</span>
+                  </div>
+                  <div class="project-card__details">
+                    <div class="project-card__header">
+                      <h3>Ricarut</h3>
+                      <span class="project-tag">Financial Infrastructure</span>
+                    </div>
+                    <p class="project-desc">
+                      Developer-first financial infrastructure platform simplifying fintech integration through unified REST APIs, multi-currency ledgers, idempotent transfers, and signature-verified HMAC webhooks.
+                    </p>
+                    <div class="project-tech-tags">
+                      <span>TypeScript</span>
+                      <span>Node.js</span>
+                      <span>REST APIs</span>
+                      <span>HMAC Webhooks</span>
+                      <span>Sandbox Simulator</span>
+                    </div>
+                    <div class="project-actions">
+                      <a href="https://ricarut.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                        View Demo ↗
+                      </a>
+                      <a href="https://github.com/Alex-mfoniso/FlexBank" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                        View GitHub ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 2: Gemini Coder -->
+                <article class="project-card" data-category="dev-tools">
+                  <div class="project-card__preview">
+                    <img src="./img/gemini-coder.png" alt="Gemini Coder VS Code Extension" loading="lazy" />
+                    <span class="project-pill">AI Tooling</span>
+                  </div>
+                  <div class="project-card__details">
+                    <div class="project-card__header">
+                      <h3>Gemini Coder</h3>
+                      <span class="project-tag">AI Developer Tool</span>
+                    </div>
+                    <p class="project-desc">
+                      Autonomous VS Code extension delivering workspace-aware AI coding assistance, direct AST file modifications, inline completions, and multimodal screenshot prompt integration.
+                    </p>
+                    <div class="project-tech-tags">
+                      <span>TypeScript</span>
+                      <span>VS Code Extension API</span>
+                      <span>Gemini API</span>
+                      <span>Webpack</span>
+                    </div>
+                    <div class="project-actions">
+                      <a href="https://github.com/Alex-mfoniso/gemini-vscode" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                        View GitHub ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 3: Vite-Forge -->
+                <article class="project-card" data-category="dev-tools">
+                  <div class="project-card__preview">
+                    <img src="./img/viteforge.png" alt="Vite-Forge CLI" loading="lazy" />
+                    <span class="project-pill">npm Package</span>
+                  </div>
+                  <div class="project-card__details">
+                    <div class="project-card__header">
+                      <h3>Vite-Forge</h3>
+                      <span class="project-tag">CLI / Open Source</span>
+                    </div>
+                    <p class="project-desc">
+                      Open-source command-line tool automating production-ready React + Vite + Tailwind CSS project scaffolding, folder conventions, and starter component boilerplate into a single command.
+                    </p>
+                    <div class="project-tech-tags">
+                      <span>Node.js</span>
+                      <span>JavaScript</span>
+                      <span>CLI Architecture</span>
+                      <span>npm</span>
+                      <span>Tailwind CSS</span>
+                    </div>
+                    <div class="project-actions">
+                      <a href="https://www.npmjs.com/package/vite-forge" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                        npm Package ↗
+                      </a>
+                      <a href="https://vite-forge.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                        Docs ↗
+                      </a>
+                      <a href="https://github.com/Alex-mfoniso/vite-forge" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                        GitHub ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 4: Alex Stories -->
+                <article class="project-card" data-category="web-apps">
+                  <div class="project-card__preview">
+                    <img src="./img/alexstories.png" alt="Alex Stories Publishing Platform" loading="lazy" />
+                    <span class="project-pill">Full-Stack</span>
+                  </div>
+                  <div class="project-card__details">
+                    <div class="project-card__header">
+                      <h3>Alex Stories</h3>
+                      <span class="project-tag">Publishing Platform</span>
+                    </div>
+                    <p class="project-desc">
+                      Full-stack publishing application featuring rich-text drafting with TipTap, Firebase authentication, real-time Firestore database synchronization, Algolia search, and bookmarking.
+                    </p>
+                    <div class="project-tech-tags">
+                      <span>React</span>
+                      <span>Firebase</span>
+                      <span>Firestore</span>
+                      <span>TipTap</span>
+                      <span>Algolia</span>
+                    </div>
+                    <div class="project-actions">
+                      <a href="https://alex-stories.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                        View Demo ↗
+                      </a>
+                      <a href="https://github.com/Alex-mfoniso/my-story-blog" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                        View GitHub ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 5: Trading Bot -->
+                <article class="project-card" data-category="dev-tools">
+                  <div class="project-card__preview">
+                    <img src="./img/trading-bot.png" alt="Python Trading Bot" loading="lazy" />
+                    <span class="project-pill">Quantitative</span>
+                  </div>
+                  <div class="project-card__details">
+                    <div class="project-card__header">
+                      <h3>Trading Bot</h3>
+                      <span class="project-tag">Python / Algo Systems</span>
+                    </div>
+                    <p class="project-desc">
+                      Systematic algorithmic trading and backtesting system engineered with Python and MetaTrader 5, featuring walk-forward analysis, market structure parsing, and automated risk controls.
+                    </p>
+                    <div class="project-tech-tags">
+                      <span>Python</span>
+                      <span>MetaTrader 5</span>
+                      <span>Pandas</span>
+                      <span>NumPy</span>
+                      <span>Backtesting</span>
+                    </div>
+                    <div class="project-actions">
+                      <a href="https://github.com/Alex-mfoniso/Trading-bot" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                        View GitHub ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 6: Prescripto -->
+                <article class="project-card" data-category="web-apps">
+                  <div class="project-card__preview">
+                    <img src="./img/prescripto.png" alt="Prescripto Healthcare" loading="lazy" />
+                    <span class="project-pill">Healthcare</span>
+                  </div>
+                  <div class="project-card__details">
+                    <div class="project-card__header">
+                      <h3>Prescripto</h3>
+                      <span class="project-tag">Web Application</span>
+                    </div>
+                    <p class="project-desc">
+                      Doctor appointment booking platform enabling patients to explore medical specialists, view availability schedules, and reserve appointment slots with structured booking workflows.
+                    </p>
+                    <div class="project-tech-tags">
+                      <span>React</span>
+                      <span>Vite</span>
+                      <span>Tailwind CSS</span>
+                      <span>React Router</span>
+                      <span>Axios</span>
+                    </div>
+                    <div class="project-actions">
+                      <a href="https://alex-prescripto.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                        View Demo ↗
+                      </a>
+                      <a href="https://github.com/Alex-mfoniso/prescrito" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                        View GitHub ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 7: Nexpal -->
+                <article class="project-card" data-category="fintech web-apps">
+                  <div class="project-card__preview">
+                    <img src="./img/nexpal.png" alt="Nexpal Digital Payments" loading="lazy" />
+                    <span class="project-pill">Fintech Guidance</span>
+                  </div>
+                  <div class="project-card__details">
+                    <div class="project-card__header">
+                      <h3>Nexpal</h3>
+                      <span class="project-tag">Financial Technology</span>
+                    </div>
+                    <p class="project-desc">
+                      Web portal supporting international fund transfers and digital currency conversions with transaction onboarding guidance and responsive interfaces.
+                    </p>
+                    <div class="project-tech-tags">
+                      <span>JavaScript</span>
+                      <span>HTML5</span>
+                      <span>CSS3</span>
+                      <span>Responsive UI</span>
+                    </div>
+                    <div class="project-actions">
+                      <a href="https://newnexpal.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                        View Demo ↗
+                      </a>
+                      <a href="https://github.com/Alex-mfoniso/NewNexPal" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                        View GitHub ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 8: CFAM -->
+                <article class="project-card" data-category="web-apps">
+                  <div class="project-card__preview">
+                    <img src="./img/cfam homepage.jpg" alt="CFAM Platform" loading="lazy" />
+                    <span class="project-pill">Community</span>
+                  </div>
+                  <div class="project-card__details">
+                    <div class="project-card__header">
+                      <h3>CFAM</h3>
+                      <span class="project-tag">Web Application</span>
+                    </div>
+                    <p class="project-desc">
+                      Community digital platform designed for event scheduling, media access, sermons, and online donations with interactive transitions and accessible navigation.
+                    </p>
+                    <div class="project-tech-tags">
+                      <span>React</span>
+                      <span>Vite</span>
+                      <span>Tailwind CSS</span>
+                      <span>Framer Motion</span>
+                    </div>
+                    <div class="project-actions">
+                      <a href="https://cfam.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                        View Demo ↗
+                      </a>
+                      <a href="https://github.com/Alex-mfoniso/CFAM" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                        View GitHub ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- WINDOW 2: INTERACTIVE TERMINAL -->
+        <!-- ========================================================= -->
+        <div class="os-window" id="win-terminal" style="top: 100px; left: 160px; width: 720px; height: 460px;" data-app-name="Terminal">
+          <div class="window-header">
+            <div class="window-controls">
+              <button class="win-btn win-btn--close" title="Close"></button>
+              <button class="win-btn win-btn--minimize" title="Minimize"></button>
+              <button class="win-btn win-btn--maximize" title="Maximize"></button>
+            </div>
+            <div class="window-title">
+              <span class="win-icon">💻</span>
+              <span>alex@mfoniso-macbook: ~ (zsh)</span>
+            </div>
+            <div class="window-header-actions">
+              <span class="badge">v2.4</span>
+            </div>
+          </div>
+
+          <div class="window-body window-body--terminal" id="terminal-body">
+            <div class="terminal-output" id="terminal-output">
+              <p class="term-line term-line--welcome">
+                Welcome to <strong>AlexOS Interactive Terminal</strong> v2.4 (x86_64-pc-alexos)<br />
+                Type <span class="term-cmd">help</span> to view available commands or try <span class="term-cmd">npx vite-forge</span>, <span class="term-cmd">projects</span>, <span class="term-cmd">skills</span>.
+              </p>
+            </div>
+            <div class="terminal-input-row">
+              <span class="term-prompt">alex@mfoniso:~$</span>
+              <input
+                type="text"
+                id="terminal-input"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-label="Terminal command input"
               />
             </div>
-            <h2>Frontend Engineering</h2>
-            <p>
-              React, JavaScript, TypeScript, React Native, HTML, CSS, Tailwind CSS. Crafting fast, responsive, and maintainable user interfaces with scalable component architecture.
-            </p>
-          </div>
-          <div class="service-item">
-            <div class="icon">
-              <img
-                src="https://img.icons8.com/bubbles/100/000000/services.png"
-                alt="Backend Development"
-              />
-            </div>
-            <h2>Backend &amp; Applications</h2>
-            <p>
-              Python, Java, Spring Boot, Node.js, REST API integration. Engineering server-side logic, financial primitives, API endpoints, and automated workflows.
-            </p>
-          </div>
-          <div class="service-item">
-            <div class="icon">
-              <img
-                src="https://img.icons8.com/bubbles/100/000000/services.png"
-                alt="Databases"
-              />
-            </div>
-            <h2>Databases</h2>
-            <p>
-              SQL, MongoDB. Structuring relational schemas, data models, collections, indexing strategies, and executing efficient queries for reliable data persistence.
-            </p>
-          </div>
-          <div class="service-item">
-            <div class="icon">
-              <img
-                src="https://img.icons8.com/bubbles/100/000000/services.png"
-                alt="Testing and Quality"
-              />
-            </div>
-            <h2>Testing &amp; Quality</h2>
-            <p>
-              Playwright, JUnit, Software testing, End-to-end testing. Validating product correctness, reliability, and automated user journey test suites.
-            </p>
-          </div>
-          <div class="service-item">
-            <div class="icon">
-              <img
-                src="https://img.icons8.com/bubbles/100/000000/services.png"
-                alt="Tools and Workflow"
-              />
-            </div>
-            <h2>Tools &amp; Workflow</h2>
-            <p>
-              Git, GitHub, Docker, Vite, VS Code. Modern version control, containerized environments, and fast build pipelines for continuous delivery.
-            </p>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- End Service / Skills Section -->
 
-    <!-- Projects Section -->
-    <section id="projects">
-      <div class="projects container">
-        <div class="projects-header">
-          <h1 class="section-title">Featured <span>Projects</span></h1>
-        </div>
-        <div class="all-projects">
-          <!-- Project 1: Ricarut -->
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 1</h1>
-              <h2>Ricarut</h2>
-              <p class="project-category">Financial Infrastructure / Developer Platform</p>
-              <p>
-                Ricarut is a developer-first financial infrastructure platform designed to simplify how applications integrate with financial services through a unified API experience. It provides developers with consistent tools for financial operations, account management, transfers, transaction tracking, and event-driven integrations.
-              </p>
-              <p class="project-tags">
-                TypeScript, Node.js, REST API, Ledgers, Idempotency, HMAC Webhooks, Sandbox Simulator
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://ricarut.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--primary"
-                  >View Demo ↗</a>
-                <a
-                  href="https://github.com/Alex-mfoniso/FlexBank"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--secondary"
-                  >View GitHub ↗</a>
+        <!-- ========================================================= -->
+        <!-- WINDOW 3: CODE STUDIO (VS CODE STYLE) -->
+        <!-- ========================================================= -->
+        <div class="os-window" id="win-code" style="top: 80px; left: 240px; width: 840px; height: 520px;" data-app-name="Code Studio">
+          <div class="window-header">
+            <div class="window-controls">
+              <button class="win-btn win-btn--close" title="Close"></button>
+              <button class="win-btn win-btn--minimize" title="Minimize"></button>
+              <button class="win-btn win-btn--maximize" title="Maximize"></button>
+            </div>
+            <div class="window-title">
+              <span class="win-icon">📝</span>
+              <span id="code-window-title">Code Studio — ricarut/server.ts</span>
+            </div>
+            <div class="window-header-actions">
+              <span class="badge badge--tech">TypeScript</span>
+            </div>
+          </div>
+
+          <div class="window-body window-body--code">
+            <!-- File Tree Sidebar -->
+            <div class="code-tree">
+              <div class="code-tree__header">EXPLORER</div>
+              <div class="code-tree__list">
+                <div class="code-folder open">
+                  <span class="folder-name">📂 ricarut-core</span>
+                  <div class="folder-files">
+                    <button class="file-item active" data-file="ricarut-server">
+                      <span class="file-icon file-icon--ts">TS</span> server.ts
+                    </button>
+                    <button class="file-item" data-file="ricarut-ledger">
+                      <span class="file-icon file-icon--ts">TS</span> ledger.ts
+                    </button>
+                    <button class="file-item" data-file="ricarut-webhooks">
+                      <span class="file-icon file-icon--ts">TS</span> webhooks.ts
+                    </button>
+                  </div>
+                </div>
+
+                <div class="code-folder open">
+                  <span class="folder-name">📂 gemini-vscode</span>
+                  <div class="folder-files">
+                    <button class="file-item" data-file="gemini-extension">
+                      <span class="file-icon file-icon--ts">TS</span> extension.ts
+                    </button>
+                  </div>
+                </div>
+
+                <div class="code-folder open">
+                  <span class="folder-name">📂 vite-forge</span>
+                  <div class="folder-files">
+                    <button class="file-item" data-file="viteforge-cli">
+                      <span class="file-icon file-icon--js">JS</span> scaffold.js
+                    </button>
+                  </div>
+                </div>
+
+                <div class="code-folder open">
+                  <span class="folder-name">📂 trading-bot</span>
+                  <div class="folder-files">
+                    <button class="file-item" data-file="trading-strategy">
+                      <span class="file-icon file-icon--py">PY</span> strategy.py
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="project-img">
-              <img src="./img/ricarut.png" alt="Ricarut platform preview" />
-            </div>
-          </div>
 
-          <!-- Project 2: Gemini Coder -->
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 2</h1>
-              <h2>Gemini Coder</h2>
-              <p class="project-category">AI / Developer Tools</p>
-              <p>
-                Gemini Coder is a VS Code extension designed to bring AI-assisted development directly into the coding workspace. It supports workspace-aware conversations, code editing, image input, inline code completions, and undo functionality.
-              </p>
-              <p class="project-tags">
-                TypeScript, VS Code Extension API, Gemini API, Webpack, Node.js
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://github.com/Alex-mfoniso/gemini-vscode"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--primary"
-                  >View GitHub ↗</a>
+            <!-- Code Editor Pane -->
+            <div class="code-editor-pane">
+              <div class="code-tabs">
+                <div class="code-tab active" id="code-active-tab">
+                  <span class="file-icon file-icon--ts">TS</span>
+                  <span id="active-tab-title">server.ts</span>
+                </div>
+              </div>
+              <div class="code-editor-content">
+                <div class="line-numbers" id="code-line-numbers"></div>
+                <pre class="code-pre"><code id="code-display" class="language-typescript"></code></pre>
               </div>
             </div>
-            <div class="project-img">
-              <img src="./img/gemini-coder.png" alt="Gemini Coder preview" />
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- WINDOW 4: ABOUT & EXPERIENCE (SYSTEM PROFILE) -->
+        <!-- ========================================================= -->
+        <div class="os-window is-open" id="win-about" style="top: 110px; left: 120px; width: 780px; height: 530px;" data-app-name="About Alexander">
+          <div class="window-header">
+            <div class="window-controls">
+              <button class="win-btn win-btn--close" title="Close"></button>
+              <button class="win-btn win-btn--minimize" title="Minimize"></button>
+              <button class="win-btn win-btn--maximize" title="Maximize"></button>
+            </div>
+            <div class="window-title">
+              <span class="win-icon">👤</span>
+              <span>About Alexander Mfoniso — Profile &amp; Experience</span>
+            </div>
+            <div class="window-header-actions">
+              <button class="btn btn--sm" data-action="download-cv">Download CV</button>
             </div>
           </div>
 
-          <!-- Project 3: Vite-Forge -->
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 3</h1>
-              <h2>Vite-Forge</h2>
-              <p class="project-category">Developer Tooling / Open Source</p>
-              <p>
-                Vite-Forge is an open-source command-line tool that simplifies the creation of React development environments. It automates project initialization, Vite and Tailwind CSS configuration, folder structure scaffolding, and starter component setup into a single command workflow.
-              </p>
-              <p class="project-tags">
-                Node.js, JavaScript, CLI, Vite, Tailwind CSS, npm
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://www.npmjs.com/package/vite-forge"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--primary"
-                  >View Package ↗</a>
-                <a
-                  href="https://vite-forge.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--secondary"
-                  >View Docs ↗</a>
-                <a
-                  href="https://github.com/Alex-mfoniso/vite-forge"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--secondary"
-                  >View GitHub ↗</a>
+          <div class="window-body window-body--about">
+            <div class="about-hero">
+              <div class="about-avatar">
+                <img src="./img/alex2.jpg" alt="Alexander Mfoniso" />
+              </div>
+              <div class="about-headline">
+                <h2>Alexander Mfoniso</h2>
+                <h3>Software Engineer</h3>
+                <p class="about-loc">📍 Lagos, Nigeria &nbsp;|&nbsp; 🌐 Remote Worldwide</p>
+                <div class="about-badge-row">
+                  <span class="badge badge--pill">TypeScript</span>
+                  <span class="badge badge--pill">React</span>
+                  <span class="badge badge--pill">Python</span>
+                  <span class="badge badge--pill">Java</span>
+                  <span class="badge badge--pill">REST APIs</span>
+                  <span class="badge badge--pill">Playwright</span>
+                </div>
               </div>
             </div>
-            <div class="project-img">
-              <img src="./img/viteforge.png" alt="Vite-Forge preview" />
-            </div>
-          </div>
 
-          <!-- Project 4: Alex Stories -->
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 4</h1>
-              <h2>Alex Stories</h2>
-              <p class="project-category">Full-Stack Application</p>
+            <div class="about-section">
+              <h4>Engineering Narrative</h4>
               <p>
-                Alex Stories is a storytelling platform where writers can publish content, build an audience, and interact with readers through social and community features including likes, comments, following, bookmarks, and notifications.
+                I am a software engineer focused on building practical, scalable, and maintainable software. My work spans frontend engineering, full-stack application development, API integration, developer tooling, and automated testing.
               </p>
-              <p class="project-tags">
-                React, Vite, Firebase, Tailwind CSS, TipTap, Algolia
+              <p>
+                From architecting developer-first financial infrastructure with Ricarut to building open-source developer tools with Vite-Forge and AI workspaces with Gemini Coder, I enjoy turning complex problems into reliable, usable products.
               </p>
-              <div class="project-links">
-                <a
-                  href="https://alex-stories.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--primary"
-                  >View Demo ↗</a>
-                <a
-                  href="https://github.com/Alex-mfoniso/my-story-blog"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--secondary"
-                  >View GitHub ↗</a>
+            </div>
+
+            <div class="about-section">
+              <h4>Professional Experience</h4>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-header">
+                    <h5>Frontend Engineer — <span class="highlight">E-Byte Africa</span></h5>
+                    <span class="timeline-date">January 2026 – Present</span>
+                  </div>
+                  <ul class="timeline-bullets">
+                    <li>Architect and maintain frontend application features using React, TypeScript, and modern component systems.</li>
+                    <li>Translate Figma design specifications into responsive, accessible interfaces optimized for cross-browser performance.</li>
+                    <li>Integrate RESTful APIs, manage asynchronous client-side state, and handle resilient error boundaries and data validation.</li>
+                    <li>Author and maintain automated end-to-end test suites using Playwright to validate user flows and prevent regression bugs.</li>
+                    <li>Collaborate with backend engineers, UI/UX designers, and product managers in agile iterations to deploy stable production releases.</li>
+                  </ul>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-header">
+                    <h5>Software Instructor — <span class="highlight">Digital Fortress</span></h5>
+                    <span class="timeline-date">September 2026 – Present</span>
+                  </div>
+                  <ul class="timeline-bullets">
+                    <li>Teach core software development concepts, algorithmic problem solving, and modern programming practices through structured curricula.</li>
+                    <li>Guide aspiring developers through programming fundamentals, logical thinking, and hands-on coding exercises.</li>
+                    <li>Prepare practical assignments, lesson materials, and technical walkthroughs to reinforce clean architecture and software design patterns.</li>
+                    <li>Support students as they develop programming skills and work through practical projects.</li>
+                  </ul>
+                </div>
               </div>
             </div>
-            <div class="project-img">
-              <img
-                src="./img/alexstories.png"
-                alt="Alex Stories preview"
-                class="project-image--stories"
-              />
-            </div>
-          </div>
 
-          <!-- Project 5: Trading Bot -->
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 5</h1>
-              <h2>Trading Bot</h2>
-              <p class="project-category">Python / Algorithmic Trading</p>
-              <p>
-                An algorithmic trading and backtesting system developed with Python and MetaTrader 5. The project explores systematic trading strategies, market analysis, historical testing, and automated risk management.
-              </p>
-              <p class="project-tags">
-                Python, MetaTrader 5, Pandas, NumPy, Algorithmic Trading
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://github.com/Alex-mfoniso/Trading-bot"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--primary"
-                  >View GitHub ↗</a>
+            <div class="about-section">
+              <h4>Education &amp; Credentials</h4>
+              <div class="education-grid">
+                <div class="edu-card">
+                  <h5>Diploma in Software Engineering</h5>
+                  <p class="edu-school">NIIT</p>
+                  <span class="edu-date">2023 – 2025</span>
+                </div>
+                <div class="edu-card">
+                  <h5>Senior Secondary Education</h5>
+                  <p class="edu-school">The Legend College</p>
+                  <span class="edu-date">2017 – 2022</span>
+                </div>
               </div>
             </div>
-            <div class="project-img">
-              <img src="./img/trading-bot.png" alt="Trading Bot preview" />
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- WINDOW 5: TECHNICAL SKILLS (PACKAGE MANAGER) -->
+        <!-- ========================================================= -->
+        <div class="os-window" id="win-skills" style="top: 130px; left: 190px; width: 700px; height: 480px;" data-app-name="Tech Stack">
+          <div class="window-header">
+            <div class="window-controls">
+              <button class="win-btn win-btn--close" title="Close"></button>
+              <button class="win-btn win-btn--minimize" title="Minimize"></button>
+              <button class="win-btn win-btn--maximize" title="Maximize"></button>
+            </div>
+            <div class="window-title">
+              <span class="win-icon">🛠️</span>
+              <span>Package Manager — Technical Skills</span>
+            </div>
+            <div class="window-header-actions">
+              <span class="badge">6 Categories</span>
             </div>
           </div>
 
-          <!-- Project 6: Prescripto -->
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 6</h1>
-              <h2>Prescripto</h2>
-              <p class="project-category">Healthcare Application</p>
-              <p>
-                An appointment-booking application that allows users to explore doctors by specialty and schedule medical appointments with structured slot selection.
-              </p>
-              <p class="project-tags">
-                React, Vite, Tailwind CSS, React Router, Axios
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://alex-prescripto.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--primary"
-                  >View Demo ↗</a>
-                <a
-                  href="https://github.com/Alex-mfoniso/prescrito"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--secondary"
-                  >View GitHub ↗</a>
+          <div class="window-body window-body--skills">
+            <div class="skills-grid">
+              <div class="skill-category-card">
+                <div class="skill-cat-header">
+                  <span>💻</span>
+                  <h4>Programming Languages</h4>
+                </div>
+                <div class="skill-chips">
+                  <span class="chip">JavaScript (ES6+)</span>
+                  <span class="chip">TypeScript</span>
+                  <span class="chip">Python</span>
+                  <span class="chip">Java</span>
+                  <span class="chip">SQL</span>
+                </div>
+              </div>
+
+              <div class="skill-category-card">
+                <div class="skill-cat-header">
+                  <span>🎨</span>
+                  <h4>Frontend Engineering</h4>
+                </div>
+                <div class="skill-chips">
+                  <span class="chip">React</span>
+                  <span class="chip">React Native</span>
+                  <span class="chip">Tailwind CSS</span>
+                  <span class="chip">Vite</span>
+                  <span class="chip">HTML5</span>
+                  <span class="chip">CSS3</span>
+                </div>
+              </div>
+
+              <div class="skill-category-card">
+                <div class="skill-cat-header">
+                  <span>⚙️</span>
+                  <h4>Backend &amp; APIs</h4>
+                </div>
+                <div class="skill-chips">
+                  <span class="chip">Node.js</span>
+                  <span class="chip">Spring Boot</span>
+                  <span class="chip">RESTful APIs</span>
+                  <span class="chip">HMAC Webhooks</span>
+                  <span class="chip">Express</span>
+                </div>
+              </div>
+
+              <div class="skill-category-card">
+                <div class="skill-cat-header">
+                  <span>🗄️</span>
+                  <h4>Databases</h4>
+                </div>
+                <div class="skill-chips">
+                  <span class="chip">PostgreSQL</span>
+                  <span class="chip">MySQL</span>
+                  <span class="chip">MongoDB</span>
+                </div>
+              </div>
+
+              <div class="skill-category-card">
+                <div class="skill-cat-header">
+                  <span>🧪</span>
+                  <h4>Testing &amp; Quality</h4>
+                </div>
+                <div class="skill-chips">
+                  <span class="chip">Playwright (E2E)</span>
+                  <span class="chip">JUnit</span>
+                  <span class="chip">Software Testing</span>
+                  <span class="chip">Automated Testing</span>
+                </div>
+              </div>
+
+              <div class="skill-category-card">
+                <div class="skill-cat-header">
+                  <span>🚀</span>
+                  <h4>DevOps &amp; Tooling</h4>
+                </div>
+                <div class="skill-chips">
+                  <span class="chip">Git &amp; GitHub</span>
+                  <span class="chip">Docker</span>
+                  <span class="chip">VS Code</span>
+                  <span class="chip">npm</span>
+                  <span class="chip">Postman</span>
+                </div>
               </div>
             </div>
-            <div class="project-img">
-              <img src="./img/prescripto.png" alt="Prescripto preview" />
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- WINDOW 6: RESUME PREVIEW -->
+        <!-- ========================================================= -->
+        <div class="os-window" id="win-resume" style="top: 70px; left: 140px; width: 680px; height: 540px;" data-app-name="Resume Viewer">
+          <div class="window-header">
+            <div class="window-controls">
+              <button class="win-btn win-btn--close" title="Close"></button>
+              <button class="win-btn win-btn--minimize" title="Minimize"></button>
+              <button class="win-btn win-btn--maximize" title="Maximize"></button>
+            </div>
+            <div class="window-title">
+              <span class="win-icon">📄</span>
+              <span>Preview — Alexander Mfoniso CV.pdf</span>
+            </div>
+            <div class="window-header-actions">
+              <a href="./Alexander Mfoniso cv.pdf" download="Alexander-Mfoniso-CV.pdf" class="btn btn--primary btn--sm">
+                Download PDF ⬇
+              </a>
             </div>
           </div>
 
-          <!-- Project 7: Nexpal -->
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 7</h1>
-              <h2>Nexpal</h2>
-              <p class="project-category">Financial Technology</p>
-              <p>
-                A website designed to support users receiving PayPal funds and digital currencies with clean transaction guidance and onboarding.
-              </p>
-              <p class="project-tags">
-                JavaScript, HTML5, CSS3, Responsive Design
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://newnexpal.netlify.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--primary"
-                  >View Demo ↗</a>
-                <a
-                  href="https://github.com/Alex-mfoniso/NewNexPal"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--secondary"
-                  >View GitHub ↗</a>
+          <div class="window-body window-body--resume">
+            <div class="resume-preview-sheet">
+              <div class="resume-header-block">
+                <h2>ALEXANDER MFONISO</h2>
+                <h3>SOFTWARE ENGINEER</h3>
+                <p>Nigeria &nbsp;|&nbsp; +234 913 562 1172 &nbsp;|&nbsp; alexandermfoniso18@gmail.com</p>
+              </div>
+
+              <div class="resume-section-block">
+                <h4>PROFESSIONAL SUMMARY</h4>
+                <p>
+                  Software Engineer with practical experience designing, building, and deploying reliable web applications, developer tools, and digital solutions. Proficient in JavaScript, TypeScript, React, Python, and Java, with hands-on expertise spanning RESTful API integration, scalable frontend and backend architectures, relational and NoSQL databases, and automated testing with Playwright and JUnit.
+                </p>
+              </div>
+
+              <div class="resume-section-block">
+                <h4>PROFESSIONAL EXPERIENCE</h4>
+                <div class="resume-role">
+                  <strong>Frontend Engineer — E-Byte Africa</strong>
+                  <span class="resume-date">January 2026 – Present</span>
+                  <p>Architecting production UI components in React/TypeScript, integrating RESTful APIs, and implementing Playwright E2E automation.</p>
+                </div>
+                <div class="resume-role">
+                  <strong>Software Instructor — Digital Fortress</strong>
+                  <span class="resume-date">September 2026 – Present</span>
+                  <p>Mentoring developers in software fundamentals, data structures, and practical application development.</p>
+                </div>
+              </div>
+
+              <div class="resume-section-block">
+                <h4>FEATURED PROJECTS</h4>
+                <p><strong>Ricarut:</strong> Developer-first financial infrastructure with multi-currency ledgers and HMAC webhooks.</p>
+                <p><strong>Gemini Coder:</strong> AI-assisted programming extension for VS Code with direct AST editing.</p>
+                <p><strong>Vite-Forge:</strong> Open-source CLI scaffolding React + Vite + Tailwind environments.</p>
+              </div>
+
+              <div class="resume-download-cta">
+                <a href="./Alexander Mfoniso cv.pdf" download="Alexander-Mfoniso-CV.pdf" class="btn btn--primary">
+                  Download Full 2-Page CV (PDF) ⬇
+                </a>
               </div>
             </div>
-            <div class="project-img">
-              <img src="./img/nexpal.png" alt="Nexpal preview" />
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- WINDOW 7: CONTACT / MESSAGES -->
+        <!-- ========================================================= -->
+        <div class="os-window" id="win-contact" style="top: 140px; left: 220px; width: 640px; height: 460px;" data-app-name="Mail / Contact">
+          <div class="window-header">
+            <div class="window-controls">
+              <button class="win-btn win-btn--close" title="Close"></button>
+              <button class="win-btn win-btn--minimize" title="Minimize"></button>
+              <button class="win-btn win-btn--maximize" title="Maximize"></button>
+            </div>
+            <div class="window-title">
+              <span class="win-icon">✉️</span>
+              <span>Compose Message — Alexander Mfoniso</span>
+            </div>
+            <div class="window-header-actions">
+              <span class="badge badge--online">Available</span>
             </div>
           </div>
 
-          <!-- Project 8: CFAM -->
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 8</h1>
-              <h2>CFAM</h2>
-              <p class="project-category">Web Application</p>
-              <p>
-                A digital platform developed for a church to make information about its activities, events, sermons, and donations accessible online.
-              </p>
-              <p class="project-tags">
-                React, Vite, Tailwind CSS, Framer Motion, JavaScript
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://cfam.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--primary"
-                  >View Demo ↗</a>
-                <a
-                  href="https://github.com/Alex-mfoniso/CFAM"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link--secondary"
-                  >View GitHub ↗</a>
+          <div class="window-body window-body--contact">
+            <div class="contact-header-info">
+              <h3>Let's build something exceptional.</h3>
+              <p>I am open to full-time remote software engineering roles, high-impact contract projects, and developer tooling collaborations.</p>
+            </div>
+
+            <div class="contact-channels">
+              <div class="channel-card">
+                <div class="channel-icon">📧</div>
+                <div class="channel-content">
+                  <span class="channel-label">Primary Email</span>
+                  <a href="mailto:alexandermfoniso18@gmail.com" class="channel-value">alexandermfoniso18@gmail.com</a>
+                </div>
+                <button class="btn btn--secondary btn--sm" id="copy-email-btn" data-email="alexandermfoniso18@gmail.com">
+                  Copy
+                </button>
+              </div>
+
+              <div class="channel-card">
+                <div class="channel-icon">📱</div>
+                <div class="channel-content">
+                  <span class="channel-label">Direct Phone</span>
+                  <a href="tel:+2349113562352" class="channel-value">+234 911 356 2352</a>
+                </div>
+                <a href="tel:+2349113562352" class="btn btn--secondary btn--sm">Call</a>
+              </div>
+
+              <div class="channel-card">
+                <div class="channel-icon">🐙</div>
+                <div class="channel-content">
+                  <span class="channel-label">GitHub</span>
+                  <span class="channel-value">github.com/Alex-mfoniso</span>
+                </div>
+                <a href="https://github.com/Alex-mfoniso" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                  Visit ↗
+                </a>
               </div>
             </div>
-            <div class="project-img">
-              <img src="./img/cfam homepage.jpg" alt="CFAM preview" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- End Projects Section -->
 
-    <!-- About Section -->
-    <section id="about">
-      <div class="about container">
-        <div class="col-left">
-          <div class="about-img">
-            <img src="./img/alex2.jpg" alt="Alexander Mfoniso" />
+            <div class="contact-footer-actions">
+              <a href="mailto:alexandermfoniso18@gmail.com?subject=Software%20Engineering%20Opportunity" class="btn btn--primary">
+                Send Direct Email ✉️
+              </a>
+            </div>
           </div>
         </div>
-        <div class="col-right">
-          <h1 class="section-title">About <span>me</span></h1>
-          <h2>Software Engineer</h2>
-          <p>
-            I'm Alexander Mfoniso, a software engineer interested in building practical, scalable, and maintainable software.
-          </p>
-          <p>
-            I enjoy working across the software development lifecycle, from understanding a problem and designing an approach to implementing features, integrating APIs, testing functionality, and improving the final product.
-          </p>
-          <p>
-            My experience includes developing web applications, experimenting with developer-focused tools, building mobile experiences, and working with technologies such as React, TypeScript, Python, and Java.
-          </p>
-          <p>
-            I'm continuously improving my engineering skills through hands-on projects, professional work, and technical learning.
-          </p>
-          <p>
-            I value clean architecture, thoughtful implementation, continuous improvement, and software that genuinely serves its users.
-          </p>
-          <a
-            href="./Alexander Mfoniso cv.pdf"
-            class="cta"
-            target="_blank"
-            rel="noopener noreferrer"
-            download="Alexander-Mfoniso-CV.pdf"
-            >Download Resume</a>
-        </div>
-      </div>
-    </section>
-    <!-- End About Section -->
+      </main>
 
-    <!-- Experience Section -->
-    <section id="experience">
-      <div class="experience container">
-        <div class="experience-header">
-          <h1 class="section-title">Exper<span>i</span>ence</h1>
-          <p>
-            Product-focused software engineering with emphasis on reliability, performance,
-            maintainable architecture, and developer education.
-          </p>
-        </div>
-        <div class="experience-timeline">
-          <!-- Primary Role: E-Byte Africa -->
-          <article class="experience-item">
-            <div class="experience-meta">
-              <p class="experience-duration">January 2026 – Present</p>
-              <h2>Frontend Engineer</h2>
-              <h3>E-Byte Africa</h3>
-            </div>
-            <ul>
-              <li>Architect and maintain frontend application features using React, TypeScript, and modern component systems.</li>
-              <li>Translate Figma design specifications into responsive, accessible interfaces optimized for cross-browser performance.</li>
-              <li>Integrate RESTful APIs, manage asynchronous client-side state, and handle resilient error boundaries and data validation.</li>
-              <li>Author and maintain automated end-to-end test suites using Playwright to validate user flows and prevent regression bugs.</li>
-              <li>Collaborate with backend engineers, UI/UX designers, and product managers in agile iterations to deploy stable production releases.</li>
-            </ul>
-          </article>
+      <!-- Bottom Floating Dock -->
+      <footer id="dock">
+        <div class="dock-container" id="dock-items">
+          <button class="dock-item" data-app="win-projects" data-tooltip="Projects (Finder)">
+            <span class="dock-icon">📁</span>
+            <span class="dock-dot"></span>
+          </button>
 
-          <!-- Additional Experience: Digital Fortress -->
-          <article class="experience-item">
-            <div class="experience-meta">
-              <p class="experience-duration">September 2026 – Present</p>
-              <h2>Software Instructor</h2>
-              <h3>Digital Fortress</h3>
-            </div>
-            <ul>
-              <li>Teach software development concepts through structured, practical lessons.</li>
-              <li>Guide students through programming fundamentals, logical thinking, and hands-on coding exercises.</li>
-              <li>Prepare lesson materials, practical assignments, and coding exercises to improve students' understanding.</li>
-              <li>Support students as they develop programming skills and work through practical projects.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-    <!-- End Experience Section -->
+          <button class="dock-item" data-app="win-code" data-tooltip="Code Studio">
+            <span class="dock-icon">📝</span>
+            <span class="dock-dot"></span>
+          </button>
 
-    <!-- Contact Section -->
-    <section id="contact">
-      <div class="contact container">
-        <div>
-          <h1 class="section-title">Contact <span>info</span></h1>
-        </div>
-        <div class="contact-items">
-          <div class="contact-item">
-            <div class="icon">
-              <img src="https://img.icons8.com/bubbles/100/000000/phone.png" alt="phone" />
-            </div>
-            <div class="contact-info">
-              <h1>Phone</h1>
-              <h2><a href="tel:+2349113562352" style="color: inherit;">+234 911 356 2352</a></h2>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="icon">
-              <img
-                src="https://img.icons8.com/bubbles/100/000000/new-post.png"
-                alt="email"
-              />
-            </div>
-            <div class="contact-info">
-              <h1>Email</h1>
-              <h2><a href="mailto:alexandermfoniso18@gmail.com" style="color: inherit;">alexandermfoniso18@gmail.com</a></h2>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="icon">
-              <img
-                width="50"
-                height="50"
-                src="https://img.icons8.com/bubbles/50/github.png"
-                alt="github"
-              />
-            </div>
-            <div class="contact-info">
-              <h1>GitHub</h1>
-              <h2><a href="https://github.com/Alex-mfoniso" target="_blank" rel="noopener noreferrer" style="color: inherit;">github.com/Alex-mfoniso ↗</a></h2>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- End Contact Section -->
+          <button class="dock-item" data-app="win-terminal" data-tooltip="Terminal">
+            <span class="dock-icon">💻</span>
+            <span class="dock-dot"></span>
+          </button>
 
-    <!-- Footer -->
-    <section id="footer">
-      <div class="footer container">
-        <div class="brand">
-          <h1><span>A</span>lexander <span>M</span>foniso</h1>
-        </div>
-        <h2>Software Engineer</h2>
-        <div class="social-icon">
-          <div class="social-item">
-            <a
-              href="https://www.instagram.com/alexandermfoniso18?igsh=MW9ld2RpYjdhdmNtMw=="
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img
-                src="https://img.icons8.com/bubbles/100/000000/instagram-new.png"
-                alt="instagram"
-            /></a>
-          </div>
+          <button class="dock-item" data-app="win-about" data-tooltip="About Alexander">
+            <span class="dock-icon">👤</span>
+            <span class="dock-dot"></span>
+          </button>
 
-          <div class="social-item">
-            <a href="https://github.com/Alex-mfoniso" target="_blank" rel="noopener noreferrer"
-              ><img
-                width="50"
-                height="50"
-                src="https://img.icons8.com/bubbles/50/github.png"
-                alt="github"
-            /></a>
-          </div>
-          <div class="social-item">
-            <a
-              href="https://x.com/alexanderm51531?t=8LmzE1_ideDgaeTPoXvEkA&s=09"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img
-                width="50"
-                height="50"
-                src="https://img.icons8.com/bubbles/50/x.png"
-                alt="x"
-            /></a>
-          </div>
+          <button class="dock-item" data-app="win-skills" data-tooltip="Tech Stack">
+            <span class="dock-icon">🛠️</span>
+            <span class="dock-dot"></span>
+          </button>
+
+          <button class="dock-item" data-app="win-resume" data-tooltip="Resume (PDF)">
+            <span class="dock-icon">📄</span>
+            <span class="dock-dot"></span>
+          </button>
+
+          <button class="dock-item" data-app="win-contact" data-tooltip="Contact Me">
+            <span class="dock-icon">✉️</span>
+            <span class="dock-dot"></span>
+          </button>
+
+          <div class="dock-separator"></div>
+
+          <a href="https://github.com/Alex-mfoniso" target="_blank" rel="noopener noreferrer" class="dock-item" data-tooltip="GitHub Profile ↗">
+            <span class="dock-icon">🐙</span>
+          </a>
         </div>
-        <p>Copyright © 2026 Alexander Mfoniso. All rights reserved</p>
-      </div>
-    </section>
-    <!-- End Footer -->
+      </footer>
+    </div>
+
+    <!-- Audio Effects (Web Audio API synthesis for zero external assets) -->
     <script src="./app.js"></script>
   </body>
 </html>
